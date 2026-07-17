@@ -211,6 +211,9 @@ mod sysrand_chunk {
         #[cfg(target_arch = "arm")]
         const SYS_GETRANDOM: c_long = 384;
 
+        #[cfg(target_arch = "loongarch64")]
+        const SYS_GETRANDOM: c_long = 278;
+
         #[cfg(target_arch = "x86")]
         const SYS_GETRANDOM: c_long = 355;
 

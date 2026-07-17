@@ -29,6 +29,7 @@ pub(crate) fn features() -> Features {
     #[cfg(any(
         target_arch = "x86",
         target_arch = "x86_64",
+        all(target_os = "linux", target_arch = "loongarch64"),
         all(
             any(target_arch = "aarch64", target_arch = "arm"),
             any(target_os = "android", target_os = "fuchsia", target_os = "linux")
@@ -53,6 +54,11 @@ pub(crate) fn features() -> Features {
             ))]
             {
                 arm::setup();
+            }
+
+            #[cfg(all(target_os = "linux", target_arch = "loongarch64"))]
+            {
+                loongarch::setup();
             }
         });
     }
@@ -295,6 +301,14 @@ pub(crate) mod arm {
     fn test_armcap_static_matches_armcap_dynamic() {
         assert_eq!(ARMCAP_STATIC, 1 | 4 | 16 | 32);
         assert_eq!(ARMCAP_STATIC, unsafe { GFp_armcap_P });
+    }
+}
+
+#[cfg(all(target_os = "linux", target_arch = "loongarch64"))]
+pub(crate) mod loongarch {
+    #[inline]
+    pub(crate) fn setup() {
+        // LoongArch64 currently has no runtime CPU feature detection.
     }
 }
 

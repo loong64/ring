@@ -1211,6 +1211,7 @@ fn limbs_mont_mul(r: &mut [Limb], a: &[Limb], m: &[Limb], n0: &N0) {
     #[cfg(any(
         target_arch = "aarch64",
         target_arch = "arm",
+        target_arch = "loongarch64",
         target_arch = "x86_64",
         target_arch = "x86"
     ))]
@@ -1228,6 +1229,7 @@ fn limbs_mont_mul(r: &mut [Limb], a: &[Limb], m: &[Limb], n0: &N0) {
     #[cfg(not(any(
         target_arch = "aarch64",
         target_arch = "arm",
+        target_arch = "loongarch64",
         target_arch = "x86_64",
         target_arch = "x86"
     )))]
@@ -1268,6 +1270,7 @@ fn limbs_from_mont_in_place(r: &mut [Limb], tmp: &mut [Limb], m: &[Limb], n0: &N
 #[cfg(not(any(
     target_arch = "aarch64",
     target_arch = "arm",
+    target_arch = "loongarch64",
     target_arch = "x86_64",
     target_arch = "x86"
 )))]
@@ -1299,6 +1302,7 @@ fn limbs_mont_product(r: &mut [Limb], a: &[Limb], b: &[Limb], m: &[Limb], n0: &N
     #[cfg(any(
         target_arch = "aarch64",
         target_arch = "arm",
+        target_arch = "loongarch64",
         target_arch = "x86_64",
         target_arch = "x86"
     ))]
@@ -1316,6 +1320,7 @@ fn limbs_mont_product(r: &mut [Limb], a: &[Limb], b: &[Limb], m: &[Limb], n0: &N
     #[cfg(not(any(
         target_arch = "aarch64",
         target_arch = "arm",
+        target_arch = "loongarch64",
         target_arch = "x86_64",
         target_arch = "x86"
     )))]
@@ -1333,6 +1338,7 @@ fn limbs_mont_square(r: &mut [Limb], m: &[Limb], n0: &N0) {
     #[cfg(any(
         target_arch = "aarch64",
         target_arch = "arm",
+        target_arch = "loongarch64",
         target_arch = "x86_64",
         target_arch = "x86"
     ))]
@@ -1350,6 +1356,7 @@ fn limbs_mont_square(r: &mut [Limb], m: &[Limb], n0: &N0) {
     #[cfg(not(any(
         target_arch = "aarch64",
         target_arch = "arm",
+        target_arch = "loongarch64",
         target_arch = "x86_64",
         target_arch = "x86"
     )))]
@@ -1365,6 +1372,7 @@ extern "C" {
     #[cfg(any(
         target_arch = "aarch64",
         target_arch = "arm",
+        target_arch = "loongarch64",
         target_arch = "x86_64",
         target_arch = "x86"
     ))]
@@ -1384,6 +1392,7 @@ extern "C" {
         not(any(
             target_arch = "aarch64",
             target_arch = "arm",
+            target_arch = "loongarch64",
             target_arch = "x86_64",
             target_arch = "x86"
         ))
